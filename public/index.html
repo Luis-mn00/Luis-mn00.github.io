@@ -5,12 +5,22 @@
 <meta name="description" content="Doctoral researcher at the Technical University of Munich working on neural PDE solvers, foundation models for physics and scaling laws. Publications, conference talks and CV.">
 <link rel="canonical" href="https://luis-mn00.github.io/">
 <meta name="theme-color" content="#050911">
+<script>
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme
+  document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#ffffff' : '#050911'
+}
+try { if (localStorage.getItem('lmn-theme') === 'light') applyTheme('light') } catch {}
+</script>
 <link rel="icon" href="mark.svg"><link rel="preload" href="fonts/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script><script defer src="flow.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script><script defer src="flow.js"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="blueprint" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="0 -.45 -.85 0 1.04  0 -.5 -.44 0 1.02  0 -.45 -.10 0 1.01  0 0 0 1 0"/>
+</filter>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
 <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16q0 2 2 2h12q2 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
@@ -21,7 +31,12 @@
 <header><div class="wrap bar">
 <a class="brand" href="#home" aria-label="Luis Medrano-Navarro home"><img src="mark.svg" width="43" height="36" alt="">LMN</a>
 <nav id="menu"><a href="#home" aria-current="location">Home</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#about">About</a></nav>
-<a href="#contact" class="button contact"><svg><use href="#mail"/></svg>Contact</a>
+<div class="tools">
+<button id="theme" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/></svg>
+</button>
+<a href="#contact" class="button contact"><svg><use href="#mail"/></svg>Contact</a></div>
 <button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><span></span><span></span></button>
 </div></header>
 <main>

@@ -102,3 +102,17 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  }}))
  document.querySelectorAll('.paper,.talk,.bio').forEach(el=>reveal.observe(el))
 }
+
+const themeButton = $('#theme')
+function updateThemeLabel() {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
+  themeButton.title = 'Switch to ' + next + ' theme'
+  themeButton.setAttribute('aria-label', themeButton.title)
+}
+updateThemeLabel()
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
+  applyTheme(theme)
+  updateThemeLabel()
+  try { localStorage.setItem('lmn-theme', theme) } catch {}
+})

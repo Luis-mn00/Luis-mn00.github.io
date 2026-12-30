@@ -180,3 +180,34 @@ body:has(#viewer[open]){overflow:hidden}
  .bio .button{justify-self:start}
  .bio .timeline{margin-top:12px}
 }
+
+.tools{display:flex;align-items:center;gap:14px}
+#theme{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--cyan)}
+#theme:hover{background:#69b5ff20}
+#theme svg:last-child,[data-theme=light] #theme svg:first-child{display:none}
+[data-theme=light] #theme svg:last-child{display:block}
+@media(max-width:760px){.bar{gap:14px}.tools{margin-left:auto;gap:8px}}
+@media(max-width:365px){.tools{gap:3px}.contact svg{display:none}.bar{gap:10px}}
+
+:root[data-theme=light]{
+  color-scheme:light;--bg:#fff;--ink:#092344;--muted:#465b74;
+  --rule:#d6e2ef;--cyan:#005da9;--panel:#fff;
+}
+[data-theme=light] header{background:#fffffff0}
+[data-theme=light] nav,[data-theme=light] .socials{color:#334e6b}
+@media(max-width:760px){[data-theme=light] nav{background:white}}
+[data-theme=light] #home{background:radial-gradient(ellipse at 79% 53%,#e0efff,transparent 58%),linear-gradient(160deg,#fff,#f4f9ff)}
+[data-theme=light] .scene{mix-blend-mode:multiply;filter:url(#blueprint)}
+[data-theme=light] .heroCopy p{color:#3e5570}
+[data-theme=light] strong,[data-theme=light] .paper b,[data-theme=light] .supervisor:hover{color:var(--ink)}
+[data-theme=light] .button:not(.primary),[data-theme=light] .motion button{background:#ffffffda;border-color:#abc1d9;color:var(--ink)}
+[data-theme=light] .button:not(.primary):hover,[data-theme=light] .motion button:hover{background:#ebf5ff;border-color:var(--cyan);color:var(--cyan)}
+[data-theme=light] .primary:hover{background:#004e95}
+[data-theme=light] .filters button,[data-theme=light] .venue span,[data-theme=light] .detail .source{color:var(--muted)}
+[data-theme=light] .filters button:hover,[data-theme=light] .filters [aria-pressed=true]{background:#e8f3ff;color:var(--cyan)}
+[data-theme=light] .filters [aria-pressed=true]{border-color:#9bc6ed}
+[data-theme=light] .links svg{color:var(--cyan)}
+[data-theme=light] .detail{background:#f1f7fe;border-color:var(--cyan);color:var(--ink)}
+[data-theme=light] :is(.preview:not(:hover),.venue span,.portrait,.timeline,.bottom,#viewer){border-color:var(--rule)}
+[data-theme=light] .timeline div:before{box-shadow:0 0 0 4px #e6f3ff}
+[data-theme=light] footer{background:linear-gradient(115deg,#e9f3ff,#f7fbff)}
