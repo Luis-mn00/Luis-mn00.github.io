@@ -211,3 +211,16 @@ body:has(#viewer[open]){overflow:hidden}
 [data-theme=light] :is(.preview:not(:hover),.venue span,.portrait,.timeline,.bottom,#viewer){border-color:var(--rule)}
 [data-theme=light] .timeline div:before{box-shadow:0 0 0 4px #e6f3ff}
 [data-theme=light] footer{background:linear-gradient(115deg,#e9f3ff,#f7fbff)}
+
+.orbitHint,.motion .orbitHint{display:none}
+.intro:has(.interactive) .orbitHint{display:grid}
+.scene.interactive{filter:none;mix-blend-mode:normal;z-index:0;cursor:grab;touch-action:pan-y;user-select:none;mask-image:linear-gradient(90deg,transparent,#000 17%,#000 89%,transparent),linear-gradient(0deg,transparent,#000 15%,#000 86%,transparent);mask-composite:intersect}
+[data-theme=light] .scene.interactive{filter:none;mix-blend-mode:normal}
+.scene.interactive img{display:none}
+.scene.interactive:active{cursor:grabbing}
+.scene.interactive:focus-visible canvas{box-shadow:inset 0 0 0 3px var(--cyan)}
+.scene.interactive:focus-visible{mask-image:none}
+.motion{gap:9px}
+[data-theme=light] .motion{color:var(--muted)}
+@media(max-width:900px){.motion{bottom:22px}}
+@media(max-width:760px){.motion{bottom:14px}.scene.interactive{width:128%;margin:-2% -14% 0}}

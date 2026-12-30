@@ -13,8 +13,8 @@ function applyTheme(theme) {
 try { if (localStorage.getItem('lmn-theme') === 'light') applyTheme('light') } catch {}
 </script>
 <link rel="icon" href="mark.svg"><link rel="preload" href="fonts/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="app.js?v=2"></script><script defer src="flow.js"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="app.js?v=2"></script><script type="module" src="flow.js?v=3"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -56,7 +56,7 @@ try { if (localStorage.getItem('lmn-theme') === 'light') applyTheme('light') } c
 <a href="https://github.com/Luis-mn00"><svg><use href="#github"/></svg>GitHub</a>
 <a href="https://www.linkedin.com/in/luis-medrano-navarro-96a86721b"><svg><use href="#linkedin"/></svg>LinkedIn</a>
 </div></div>
-<div class="motion"><button type="button" id="play" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg></button></div>
+<div class="motion"><span class="orbitHint">Drag to rotate</span><button class="orbitHint" id="resetView" aria-label="Reset 3D view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button type="button" id="play" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg></button></div>
 </div></section>
 <section class="wrap block" id="publications">
 <div class="sectionTop"><h2>Publications</h2><div class="filters" role="group" aria-label="Filter research by publication type">
